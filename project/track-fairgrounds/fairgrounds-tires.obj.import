@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://fldv36uy44rv"
+path="res://.godot/imported/fairgrounds-tires.obj-ce23c83f711d666441238b30ac7e332f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/fairgrounds-tires.obj-ce23c83f711d666441238b30ac7e332f.mesh"]
+
+source_file="res://track-fairgrounds/fairgrounds-tires.obj"
+dest_files=["res://.godot/imported/fairgrounds-tires.obj-ce23c83f711d666441238b30ac7e332f.mesh", "res://.godot/imported/fairgrounds-tires.obj-ce23c83f711d666441238b30ac7e332f.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

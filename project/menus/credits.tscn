@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctrtv7ed6pxew"]
+
+[ext_resource type="Script" path="res://menus/credits.gd" id="1_cpjuf"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cpjuf")
+
+[node name="CreditsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 165.0
+offset_right = 942.0
+offset_bottom = 188.0
+text = "bell ding 1.wav by 5ro4 -- https://freesound.org/s/611113/ -- License: Creative Commons 0
+
+\"Burn The World Waltz\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+Models and Textures - Jacob Clark
+
+Legend Engine Noise - Jacob Clark, Matthew Clark"
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 555.0
+offset_right = 607.0
+offset_bottom = 586.0
+text = "back"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

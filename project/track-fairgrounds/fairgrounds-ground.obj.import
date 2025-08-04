@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://tf16wjh43hes"
+path="res://.godot/imported/fairgrounds-ground.obj-5682bd2989353fe24e1e8b1f099609b5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/fairgrounds-ground.obj-5682bd2989353fe24e1e8b1f099609b5.mesh"]
+
+source_file="res://track-fairgrounds/fairgrounds-ground.obj"
+dest_files=["res://.godot/imported/fairgrounds-ground.obj-5682bd2989353fe24e1e8b1f099609b5.mesh", "res://.godot/imported/fairgrounds-ground.obj-5682bd2989353fe24e1e8b1f099609b5.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

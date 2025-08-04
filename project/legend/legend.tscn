@@ -1,0 +1,94 @@
+[gd_scene load_steps=13 format=3 uid="uid://bvnhk1233n3cf"]
+
+[ext_resource type="ArrayMesh" uid="uid://c1ts4t13o3v1i" path="res://legend/wheel.obj" id="1_6p3cy"]
+[ext_resource type="Material" uid="uid://gugvk2brunli" path="res://legend/paint/80.tres" id="1_71gfh"]
+[ext_resource type="ArrayMesh" uid="uid://bn0v2t0yst2sp" path="res://legend/legend-wheelless.obj" id="2_g73pq"]
+[ext_resource type="Material" uid="uid://tavyti2dd6j3" path="res://legend/paint/42.tres" id="2_jkls2"]
+[ext_resource type="ArrayMesh" uid="uid://do15jsae757nn" path="res://legend/legend-wheelless-alt.obj" id="2_yo60w"]
+[ext_resource type="Texture2D" uid="uid://bqklwt6uxdh38" path="res://legend/paint/42.png" id="3_kui64"]
+[ext_resource type="AudioStream" uid="uid://bhq43bhfhw4l0" path="res://legend/legend-sfx.wav" id="5_5pg8h"]
+[ext_resource type="Script" path="res://legend/area_3d.gd" id="6_opgxg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_836nr"]
+friction = 0.75
+bounce = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_w6o0y"]
+radius = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2x5ke"]
+albedo_texture = ExtResource("3_kui64")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hrlfv"]
+size = Vector3(1.39545, 1.17871, 3.17456)
+
+[node name="Legend" type="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.34456, 0)
+collision_layer = 3
+physics_material_override = SubResource("PhysicsMaterial_836nr")
+gravity_scale = 3.0
+angular_damp = 10.0
+
+[node name="CarBall" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_w6o0y")
+
+[node name="MeshBase" type="Node3D" parent="."]
+top_level = true
+
+[node name="LegendBaseAlt" type="MeshInstance3D" parent="MeshBase"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+visible = false
+material_override = ExtResource("1_71gfh")
+mesh = ExtResource("2_yo60w")
+skeleton = NodePath("../LegendBase")
+
+[node name="LegendBase" type="MeshInstance3D" parent="MeshBase"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_2x5ke")
+mesh = ExtResource("2_g73pq")
+skeleton = NodePath("../..")
+
+[node name="WheelRR" type="MeshInstance3D" parent="MeshBase"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.6, 0.258, 0.725)
+material_override = ExtResource("2_jkls2")
+mesh = ExtResource("1_6p3cy")
+skeleton = NodePath("../LegendBase")
+
+[node name="WheelRF" type="MeshInstance3D" parent="MeshBase"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.6, 0.258, -1.129)
+material_override = ExtResource("2_jkls2")
+mesh = ExtResource("1_6p3cy")
+skeleton = NodePath("../LegendBase")
+
+[node name="WheelLF" type="MeshInstance3D" parent="MeshBase"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -0.6, 0.258, -1.129)
+material_override = ExtResource("2_jkls2")
+mesh = ExtResource("1_6p3cy")
+skeleton = NodePath("../LegendBase")
+
+[node name="WheelLR" type="MeshInstance3D" parent="MeshBase"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -0.6, 0.258, 0.725)
+material_override = ExtResource("2_jkls2")
+mesh = ExtResource("1_6p3cy")
+skeleton = NodePath("../LegendBase")
+
+[node name="RayCast3D" type="RayCast3D" parent="MeshBase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="MeshBase"]
+stream = ExtResource("5_5pg8h")
+volume_db = -20.0
+autoplay = true
+max_distance = 50.0
+
+[node name="Camera3D" type="Camera3D" parent="MeshBase"]
+transform = Transform3D(1, 0, 7.10543e-15, -2.67484e-15, 0.926437, 0.376451, -6.58273e-15, -0.376451, 0.926437, 0.0804775, 2.3215, 4.26734)
+
+[node name="Area3D" type="Area3D" parent="MeshBase"]
+script = ExtResource("6_opgxg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshBase/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0150452, 0.62592, -0.0997314)
+shape = SubResource("BoxShape3D_hrlfv")
+
+[connection signal="area_entered" from="MeshBase/Area3D" to="MeshBase/Area3D" method="_on_area_entered"]

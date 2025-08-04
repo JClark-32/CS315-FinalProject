@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbgdvxo0gnxtl"]
+
+[ext_resource type="Script" path="res://checkpoint.gd" id="1_cebww"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_84r2e"]
+size = Vector3(1, 1, 25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g1twu"]
+size = Vector3(0.5, 1, 0.5)
+
+[node name="Checkpoint" type="Area3D" groups=["check"]]
+script = ExtResource("1_cebww")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_84r2e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_g1twu")
+skeleton = NodePath("../CollisionShape3D")

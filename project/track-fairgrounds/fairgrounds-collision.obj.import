@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dv6gioe6b3jjn"
+path="res://.godot/imported/fairgrounds-collision.obj-0ab7303463748b3f1db4f6d16b9cefab.mesh"
+
+[deps]
+
+files=["res://.godot/imported/fairgrounds-collision.obj-0ab7303463748b3f1db4f6d16b9cefab.mesh"]
+
+source_file="res://track-fairgrounds/fairgrounds-collision.obj"
+dest_files=["res://.godot/imported/fairgrounds-collision.obj-0ab7303463748b3f1db4f6d16b9cefab.mesh", "res://.godot/imported/fairgrounds-collision.obj-0ab7303463748b3f1db4f6d16b9cefab.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

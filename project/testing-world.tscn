@@ -1,0 +1,112 @@
+[gd_scene load_steps=15 format=3 uid="uid://4x6s0pwo5ixg"]
+
+[ext_resource type="Script" path="res://testing-world.gd" id="1_hsb68"]
+[ext_resource type="Script" path="res://legend/player_legend.gd" id="3_kxc6t"]
+[ext_resource type="PackedScene" uid="uid://bvnhk1233n3cf" path="res://legend/legend.tscn" id="3_vcdrl"]
+[ext_resource type="Script" path="res://legend/ai_legend.gd" id="4_qbf14"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_75mfi"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_leyll"]
+sky_material = SubResource("ProceduralSkyMaterial_75mfi")
+
+[sub_resource type="Environment" id="Environment_djxtp"]
+background_mode = 2
+sky = SubResource("Sky_leyll")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kfep1"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wk33q"]
+noise = SubResource("FastNoiseLite_kfep1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24rrq"]
+albedo_color = Color(0.288775, 0.14336, 0.0486854, 1)
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_wk33q")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sn0qi"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cbc8t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tky73"]
+size = Vector3(1, 14.4283, 42.9106)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3otgf"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_hsb68")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_djxtp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D"]
+size = Vector3(200, 1, 200)
+material = SubResource("StandardMaterial3D_24rrq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_sn0qi")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7263, 0)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="StaticBody3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.41659, 0)
+operation = 1
+use_collision = true
+radius = 138.971
+height = 22.677
+sides = 20
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="StaticBody3D3/CSGCylinder3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.85633, 0)
+operation = 2
+radius = 100.326
+height = 71.6576
+sides = 20
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3"]
+shape = SubResource("CylinderShape3D_cbc8t")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 82.3017)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.71414, -2.94858)
+shape = SubResource("BoxShape3D_tky73")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.34988, -20.5692)
+size = Vector3(1, 11.6998, 1)
+material = SubResource("StandardMaterial3D_3otgf")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.34988, 18.0462)
+size = Vector3(1, 11.6998, 1)
+material = SubResource("StandardMaterial3D_3otgf")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.215806, 9.00491, 1.42957)
+size = Vector3(1, 46.1925, 5.68994)
+material = SubResource("StandardMaterial3D_3otgf")
+
+[node name="PlayerLegend" parent="." instance=ExtResource("3_vcdrl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92.288, 3.83118, 0)
+script = ExtResource("3_kxc6t")
+
+[node name="AILegend" parent="." instance=ExtResource("3_vcdrl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.1378, 3.75497, 0)
+script = ExtResource("4_qbf14")
+
+[connection signal="body_shape_entered" from="Area3D" to="." method="_on_area_3d_body_shape_entered"]

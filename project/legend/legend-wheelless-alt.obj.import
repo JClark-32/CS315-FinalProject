@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://do15jsae757nn"
+path="res://.godot/imported/legend-wheelless-alt.obj-c42a6a958780862d673b3d704eb38b49.mesh"
+
+[deps]
+
+files=["res://.godot/imported/legend-wheelless-alt.obj-c42a6a958780862d673b3d704eb38b49.mesh"]
+
+source_file="res://legend/legend-wheelless-alt.obj"
+dest_files=["res://.godot/imported/legend-wheelless-alt.obj-c42a6a958780862d673b3d704eb38b49.mesh", "res://.godot/imported/legend-wheelless-alt.obj-c42a6a958780862d673b3d704eb38b49.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false
